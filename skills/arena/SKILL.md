@@ -10,6 +10,8 @@ Open a todolist with one entry per phase (Frame, Fan out, Cross-judge, Pick, Gra
 
 ## Phase A: Frame
 
+**T3 Code.** If `orchestrator_capabilities` is available (including deferred tools), use the [T3 adapter](../setup-pstack/references/t3-code.md) for steps 3–4 and Phases B–C. Resolve `arena runners` and `arena cross-judge pool` separately. Use `delegate_task` for cross-provider candidates and isolated outputs. Keep the rubric private and label candidates independently of model and provider. Skip the judge if vendor independence cannot be established. The slug substitutions below are for standalone harnesses.
+
 Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
@@ -21,7 +23,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 Spawn all N subagents in one message with `run_in_background: true`, each with the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
 
-If a candidate produces no output, proceed with N-1 and note the dropout.
+If a candidate produces no output, note the dropout. With fewer than two artifacts, report that there was no comparison. Never describe a lone result as consensus.
 
 ## Phase C: Cross-judge
 

@@ -14,6 +14,8 @@ The scope is what the user names. Otherwise it is the branch diff from its merge
 
 ## Fan out
 
+**T3 Code.** If `orchestrator_capabilities` is available (including deferred tools), use the [T3 adapter](../setup-pstack/references/t3-code.md) and resolve `interrogate reviewers`. Use `delegate_task` with worktree isolation for repros. A T3 checkout starts at the parent commit. Supply a scoped patch and relevant untracked files when reviewing local edits, then check that each reviewer saw the intended change. A missing input is a coverage gap.
+
 Run Phase A steps 3 and 4 and Phase B of the **arena** skill, with four changes. Read the `interrogate reviewers` line in place of `arena runners`. Copy the scope's uncommitted changes into each worktree. Spawn each adversary as a general-purpose subagent (`generalPurpose` in Cursor). In place of the arena task and rationale, give each adversary the scope, the intent, and this brief:
 
 > Break this change. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own worktree. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.

@@ -1,5 +1,7 @@
 ### Autonomous run
 
+In T3 Code, use delegated completion events and parent-owned PR watches in place of step 2's watcher agents or timers. Follow the [T3 adapter](../../setup-pstack/references/t3-code.md).
+
 **You own the exit condition. Define done, then drive to it without stopping.**
 
 1. State the exit condition as a checkable predicate before the first iteration (tests green, repro fixed, all N PRs merged, pixel-diff zero).

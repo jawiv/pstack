@@ -1,11 +1,13 @@
 ---
 name: setup-pstack
-description: Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
+description: Configure which models pstack uses per role and at what reasoning budget. Discovers T3 Code providers and native harness models and saves per-role settings. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
 ---
 
 # Setup pstack
 
-Write pstack's model settings, one model per role:
+**Check for T3 Code first.** Look up `orchestrator_capabilities` and `delegate_task`, including deferred or namespaced tools. In T3, follow the [T3 adapter](references/t3-code.md) **instead of steps 1–6**, even inside Codex, Claude Code, Pi or Antigravity. Discover eligible providers through T3 before making any availability claim. Save confirmed targets to `~/.agents/pstack-t3.json`. A native tool's model list covers only its own harness.
+
+Outside T3, write pstack's model settings, one model per role:
 
 - **Cursor:** `~/.cursor/rules/pstack-models.mdc`, an always-applied rule.
 - **Claude Code:** `~/.claude/rules/pstack-models.md`. Claude Code loads every file in `~/.claude/rules/` into each new session.

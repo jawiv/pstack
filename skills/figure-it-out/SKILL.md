@@ -24,6 +24,8 @@ Present the framing and tradeoffs before committing to a long run. Reversible wo
 
 ## Phase B: Design the workflow
 
+**T3 Code.** If `orchestrator_capabilities` is available (including deferred tools), use the [T3 adapter](../setup-pstack/references/t3-code.md) instead of native model and launch rules. Resolve the role for each unit and the `arena cross-judge pool` for independent review.
+
 Decompose into atomic, independently-landable units. Sequence riskiest-unknown-first. Scaffold and verification come before features (the **foundational-thinking** principle skill).
 
 - Build the verification harness before the work, with the baseline captured from the pre-change state, so the check reads as "old value vs new value".

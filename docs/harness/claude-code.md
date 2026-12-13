@@ -1,5 +1,7 @@
 # pstack in Claude Code
 
+When this harness runs inside T3 Code, use the [T3 adapter](../../skills/setup-pstack/references/t3-code.md) for setup, models and delegation. The native mappings below apply outside T3 or to unrelated tools.
+
 pstack skills use Cursor names. In Claude Code, read this file once per session, then map each Cursor name in a skill with the tables below. `<pstack>` means the folder that holds `skills/` and `docs/`. If a Cursor field has no row, drop it and say so. Never pass a field or value the tool schema rejects.
 
 ## Tools

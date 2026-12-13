@@ -1,40 +1,40 @@
-<!-- mirror:start — this top section is specific to the mirror. Everything after mirror:end is the upstream README from cursor/plugins/pstack, unchanged. To sync with upstream, follow MIRROR.md. -->
-<h1 align="center">pstack — standalone mirror</h1>
+# pstack for T3 Code
 
-<p align="center">
-  <a href="https://github.com/cursor/plugins/tree/main/pstack">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="mirror-assets/header-dark.svg">
-      <img src="mirror-assets/header-light.svg" width="100%" alt="cursor/plugins/pstack is kept in sync with this mirror, backnotprop/pstack. npx skills add backnotprop/pstack installs it into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, and other agents.">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <b>Mirror</b> of cursor/plugins/pstack by Poteto — kept in sync for standalone use. Sponsored by Plannotator.
-</p>
-
-<p align="center">
-  <a href="https://github.com/backnotprop/plannotator"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="mirror-assets/sponsor-plannotator-dark.svg">
-    <img src="mirror-assets/sponsor-plannotator-light.svg" width="48%" alt="Sponsored by Plannotator">
-  </picture></a>
-  <a href="https://plannotator.ai/inbox/"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="mirror-assets/sponsor-inbox-dark.svg">
-    <img src="mirror-assets/sponsor-inbox-light.svg" width="48%" alt="Try Plannotator Inbox today">
-  </picture></a>
-</p>
-
-<p align="center">
-  Poteto's Bro Skill was created by me, <a href="https://github.com/backnotprop/bro">backnotprop/bro</a>
-</p>
+Start in Codex, ask Claude to implement a change, and put Gemini on the review panel. Switch the parent to Claude and keep the same saved choices. This fork of [backnotprop/pstack](https://github.com/backnotprop/pstack) adds T3 Code orchestration to [Poteto’s original skills](https://github.com/cursor/plugins/tree/main/pstack).
 
 ## Install
+
+```sh
+npx skills add jawiv/pstack -g
+```
+
+Select **setup-pstack** and the workflows you want. Install them together for each harness you use as a parent. The T3 adapter ships inside setup-pstack so it survives a skills-only install. The local validator uses Python 3.9+ and the standard library.
+
+Open a new T3 chat and try a preview.
+
+```text
+/setup-pstack dry run with a medium budget. Show eligible providers, blocked providers,
+the Arena panel and the cross-judge for this parent. Don't save settings.
+```
+
+Then run `/setup-pstack` to customize and confirm the roles. If your harness uses dollar commands, invoke `$setup-pstack`. T3 settings live in `~/.agents/pstack-t3.json`. Standalone CLIs keep their own setup paths.
+
+## What changes in T3
+
+- **Discovery** uses T3's provider catalog. An unauthenticated Antigravity instance, a truncated list and a provider that disallows child tasks get different explanations. Only providers enabled for the current session can run.
+- **Routing** preserves the exact provider instance, model ID and typed options. A saved target stays pinned across parent switches. `auto` and `inherit-parent` follow the current chat. T3 handles cross-provider, background and isolated tasks. Foreground work can use a compatible native subagent.
+- **Review** prefers Claude, Gemini and GPT seats when available. The cross-judge is selected at run time by model vendor. If the parent is Claude, Fable cannot supply an independent vendor. Unknown vendors are skipped.
+- **Isolation** uses T3-managed worktrees for competing changes. A reviewer needs the actual input diff, including uncommitted changes. A missing input or result leaves a gap in the report.
+
+The [T3 adapter](skills/setup-pstack/references/t3-code.md) is the operational reference. See [software factory recommendations](docs/guide/t3-orchestration.md) for a rollout plan and the [fork maintenance notes](MIRROR.md) for checks and updates.
+
+<!-- mirror:start -->
+## Standalone installs
 
 pstack is a folder of plain [Agent Skills](https://agentskills.io) (`skills/<name>/SKILL.md`). You don't need [Cursor](https://github.com/cursor/plugins/tree/main/pstack). The [`skills` CLI](https://skills.sh) installs them into Claude Code, Codex, Pi, Cursor, OpenCode, Antigravity, and other agents:
 
 ```bash
-npx skills add backnotprop/pstack
+npx skills add jawiv/pstack
 ```
 
 The CLI shows every skill in a list you can search. Select the skills you want, then select your agents.
@@ -42,7 +42,7 @@ The CLI shows every skill in a list you can search. Select the skills you want, 
 In Antigravity, you can also install pstack as a plugin. Then you type skills as `/pstack:<name>`:
 
 ```bash
-agy plugin install https://github.com/backnotprop/pstack
+agy plugin install https://github.com/jawiv/pstack
 ```
 
 The [Antigravity adapter](./docs/harness/antigravity.md) maps pstack's Cursor names to Antigravity's tools, models and paths.
@@ -51,14 +51,15 @@ The [Antigravity adapter](./docs/harness/antigravity.md) maps pstack's Cursor na
 
 Cursor's original README is [further down this page](#pstack).
 
-These skills don't call other pstack skills, so each one works alone:
+Outside T3, these skills can run independently:
 
-`unslop`, `bro`, `how`, `why`, `tdd`, `typescript-best-practices`, `arena`, `swarm`, `interrogate`, `reflect`, `show-me-your-work`, `figure-it-out`, `automate-me`, `correct`, `benchmark-checklist`, `in-your-own-words`, `sharpen`, `reframe`, `statechart`
+`unslop`, `bro`, `how`, `why`, `tdd`, `typescript-best-practices`, `arena`, `swarm`, `reflect`, `show-me-your-work`, `figure-it-out`, `automate-me`, `correct`, `benchmark-checklist`, `in-your-own-words`, `sharpen`, `reframe`, `statechart`
 
 Some skills call other skills. Install these together:
 
 | Skill | Also install |
 |---|---|
+| `interrogate` | `arena` |
 | `teach` | `how`, `why` |
 | `technical-writing` | `unslop` |
 | `architect` | `arena` |
@@ -73,7 +74,7 @@ Some skills call other skills. Install these together:
 
 Skills that spawn subagents point to the Subagents section of `poteto-mode` to pick each subagent's effort. Without `poteto-mode`, they use the default effort.
 
-## What this mirror changes
+## Changes inherited from the standalone mirror
 
 Many skills were Cursor-specific. They've been rewritten to work in any harness.
 

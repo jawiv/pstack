@@ -2,7 +2,11 @@
 
 In this page you install the plugin, pick which models pstack uses, and run your first task. Setup is one command plus a short conversation.
 
-## Install the plugin
+## T3 Code
+
+Install this fork with `npx skills add jawiv/pstack`. Keep `setup-pstack` alongside the workflows in every harness you use as a parent. Start a new T3 chat and try `/setup-pstack dry run with a medium budget`. T3 can discover other connected providers from the current chat. After confirmation, it saves exact targets to `~/.agents/pstack-t3.json`. Use the [T3 adapter](../../skills/setup-pstack/references/t3-code.md) for this flow and continue at [verification offers](#accept-the-verification-offers-or-dont).
+
+## Install the standalone plugin
 
 In a Cursor chat, run:
 

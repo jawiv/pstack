@@ -1,5 +1,7 @@
 ### Babysit
 
+In T3 Code, use the host's PR and CI tools when available. The parent handles current findings, then uses `watch_pull_request` for waits and follows T3's handback rules. Skip the CLI watcher, polling and shell replies below.
+
 **You own the merge frontier. Declare a mode, clear one PR at a time, stop where the human's call begins.**
 
 - Declare the mode in your first line, before any poll. Modes: `drive` loops to merge-ready, `threads-only` touches only review threads, `check` is one status pass and a report.

@@ -1,3 +1,18 @@
+# Maintaining the T3 Code fork
+
+`jawiv/pstack` carries the T3 adapter on `main`. Fetch and merge `backnotprop/pstack`'s `main` as the upstream remote. Review changes in model defaults, new delegating skills and native-only launch instructions. Keep the shared adapter in `skills/setup-pstack` so the skills installer includes it.
+
+```sh
+git fetch upstream main
+git merge upstream/main
+python3 -B -m unittest discover -s tests -v
+python3 mirror-assets/codex-policy.py --check
+```
+
+Run the [dry run](README.md#install) from a T3 parent. Confirm that the candidate list reflects its live capabilities. Use a temporary home for settings tests. The instructions below describe how the source mirror itself is maintained.
+
+---
+
 # Syncing this mirror
 
 This repo mirrors [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) and adds its own edits: the top of `README.md` and harness-neutral rewrites in some skills.
